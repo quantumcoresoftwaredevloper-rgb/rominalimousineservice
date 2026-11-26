@@ -11,9 +11,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "esModuleInterop": true
   },
   "include": ["src"],
   "exclude": ["node_modules"]

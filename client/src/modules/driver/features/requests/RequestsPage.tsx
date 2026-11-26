@@ -24,7 +24,7 @@ export default function RequestsPage() {
 
   useEffect(()=> {
     onRideNew(({ ride }:any)=> setLive(prev=> prev.some(p=>p._id===ride._id) ? prev : [ride, ...prev].slice(0,5)));
-    return ()=> offRideNew();
+    return () => { offRideNew(); };
   }, []);
 
   const list = live.length ? live : fallbackPending.slice(0,5);

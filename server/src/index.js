@@ -219,3 +219,15 @@ const shutdown = (signal) => {
 };
 process.on("SIGTERM", () => shutdown("SIGTERM"));
 process.on("SIGINT", () => shutdown("SIGINT"));
+
+// Node 22+ makes an unhandled rejection fatal (crash, no log context). Log it
+// explicitly so failures outside Express's asyncHandler are diagnosable, and
+// let the process keep serving — PM2 would otherwise restart-loop on a
+// recurring rejection.
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled promise rejection:", reason);
+});
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught exception:", err);
+  shutdown("uncaughtException");
+});
