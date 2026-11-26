@@ -21,9 +21,31 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
+    <style>
+      @keyframes app-boot-spin { to { transform: rotate(360deg); } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8f9fa;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"
+      >
+        <div style="text-align:center">
+          <div
+            style="width:36px;height:36px;margin:0 auto 14px;border:3px solid #e5e7eb;border-top-color:#d4af37;border-radius:50%;animation:app-boot-spin .8s linear infinite"
+          ></div>
+          <p style="margin:0;font-size:14px;color:#667085">Loading Romina Limousine Service…</p>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:system-ui,-apple-system,sans-serif">
+        <p style="max-width:32rem;font-size:15px;color:#0b132b">
+          Romina Limousine Service needs JavaScript to run. Please enable JavaScript in your browser, or call
+          <a href="tel:2403510826" style="color:#c9a227;font-weight:600">(240) 351-0826</a> to book.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
