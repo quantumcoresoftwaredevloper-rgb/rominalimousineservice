@@ -113,8 +113,8 @@ su - deploy
 
 ```bash
 cd ~
-git clone https://github.com/altafKhan-nep/Rominali-Mousine-Service.git ridetaxi
-cd ridetaxi
+git clone https://github.com/altafKhan-nep/Rominali-Mousine-Service.git rominalimousineservice
+cd rominalimousineservice
 
 # --- Backend env ---
 cp server/.env.example server/.env
@@ -129,7 +129,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 NODE_ENV=production
 PORT=5001
-MONGO_URI=mongodb://127.0.0.1:27017/ridetaxi
+MONGO_URI=mongodb://127.0.0.1:27017/rominalimousineservice
 JWT_ACCESS_SECRET=<48 hex>
 JWT_REFRESH_SECRET=<different 48 hex>
 CLIENT_ORIGIN=https://yourdomain.com
@@ -177,7 +177,7 @@ kill %1
 The repo ships `ecosystem.config.js`. Run it as-is:
 
 ```bash
-cd ~/ridetaxi
+cd ~/rominalimousineservice
 pm2 start ecosystem.config.js --env production
 pm2 save
 pm2 status
@@ -205,7 +205,7 @@ curl http://localhost:5001/api/health
 ## 5. nginx
 
 ```bash
-sudo nano /etc/nginx/sites-available/ridetaxi
+sudo nano /etc/nginx/sites-available/rominalimousineservice
 ```
 
 ```nginx
@@ -217,7 +217,7 @@ server {
     # the driver app and admin CRM poll every 8s and would be throttled.
     limit_req_zone $binary_remote_addr zone=login:10m rate=20r/m;
 
-    root /home/deploy/ridetaxi/client/dist;
+    root /home/deploy/rominalimousineservice/client/dist;
     index index.html;
 
     # Base64 profile avatars are ~683KB; nginx defaults to a 1MB body cap.
@@ -277,7 +277,7 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/ridetaxi /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/rominalimousineservice /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl restart nginx
 curl http://localhost/api/health        # through nginx → {"status":"ok"}
@@ -312,20 +312,20 @@ mkdir -p /home/deploy/backups
 crontab -e
 ```
 ```
-17 3 * * * mongodump --db ridetaxi --archive=/home/deploy/backups/ridetaxi-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
+17 3 * * * mongodump --db rominalimousineservice --archive=/home/deploy/backups/rominalimousineservice-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
 ```
-Restore: `gunzip -c ridetaxi-YYYY-MM-DD.gz.gz | mongorestore --db ridetaxi --drop`
+Restore: `gunzip -c rominalimousineservice-YYYY-MM-DD.gz.gz | mongorestore --db rominalimousineservice --drop`
 
 ---
 
 ## 8. Deploy Updates
 
 ```bash
-cd ~/ridetaxi
+cd ~/rominalimousineservice
 git pull origin main
 cd client && npm ci && npm run build
 cd ../server && npm ci --omit=dev
-cd ~/ridetaxi && pm2 reload ecosystem.config.js --env production
+cd ~/rominalimousineservice && pm2 reload ecosystem.config.js --env production
 sudo systemctl reload nginx
 pm2 logs --lines 20
 ```

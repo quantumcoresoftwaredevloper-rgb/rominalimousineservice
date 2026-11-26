@@ -1,4 +1,4 @@
-# RideTaxi - Developer Guide
+# Romina Limousine Service - Developer Guide
 
 ## Quick Start
 
@@ -60,7 +60,7 @@ Usage rules:
 ## Project Structure
 
 ```
-ride-booking/
+rominalimousineservice/
 ├── client/                  # React frontend (Vite)
 │   ├── src/
 │   │   ├── components/      # Reusable UI (auth/, layout/, maps/, marketing/, rides/, ui/)

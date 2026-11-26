@@ -1,4 +1,4 @@
-# RideTaxi — Manual Browser Testing Guide
+# Romina Limousine Service — Manual Browser Testing Guide
 
 Step-by-step instructions to test the whole app **from your browser**, with the exact
 accounts, URLs, inputs, and "what you should see" for every step.
@@ -7,7 +7,7 @@ accounts, URLs, inputs, and "what you should see" for every step.
 
 ### 1.1 Requirements
 - Node.js + npm
-- MongoDB running locally (`mongosh mongodb://127.0.0.1:27017/ridetaxi` should connect)
+- MongoDB running locally (`mongosh mongodb://127.0.0.1:27017/rominalimousineservice` should connect)
 - Brave / Chrome / any modern browser
 
 ### 1.2 Start the app
@@ -104,7 +104,7 @@ Footer (every page): phone **`(410) 365-5556`** (clickable `tel:`), email
   the backend.
 
 ### 3.4 Forgot / reset password
-1. `/forgot-password`, enter `passenger@ridetaxi.com`.
+1. `/forgot-password`, enter `passenger@rominalimo.com`.
 2. In dev, the reset link is returned in the API response / server terminal — open it
    (`/reset-password?token=…`).
 3. Set a new password → you are signed out of all sessions (security feature).
@@ -141,7 +141,7 @@ Setup: **Window A** logged in as passenger.
 
 Setup: **Window A** = passenger (logged in), **Window B (incognito)** = driver (Alex).
 
-1. In **Window B**, open `/driver`, quick-fill **Driver** (`alex@ridetaxi.com`),
+1. In **Window B**, open `/driver`, quick-fill **Driver** (`alex@rominalimo.com`),
    password `driver123`. Slide the **On duty** switch on → status flips to *On duty* and the
    map shows your own live pin. (Reload the page — the switch stays *On* because the
    dashboard syncs availability from the server on load.)
@@ -309,9 +309,9 @@ passenger paying gets the disabled notice (Section 7 note).
 curl http://localhost:5001/api/health        # shows RateLimit-Remaining header
 
 # driver positions present?
-mongosh mongodb://127.0.0.1:27017/ridetaxi --eval 'db.locations.countDocuments()'
+mongosh mongodb://127.0.0.1:27017/rominalimousineservice --eval 'db.locations.countDocuments()'
 
 # any active rides?
-mongosh mongodb://127.0.0.1:27017/ridetaxi --eval \
+mongosh mongodb://127.0.0.1:27017/rominalimousineservice --eval \
   'db.rides.find({status:{$in:["pending","accepted","arriving","in_progress"]}},{status:1,driver:1}).count()'
 ```

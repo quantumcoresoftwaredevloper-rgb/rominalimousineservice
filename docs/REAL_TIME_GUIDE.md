@@ -11,8 +11,8 @@ them in order.
 
 | # | Condition | What can silently break it | Fix / verify |
 |---|-----------|----------------------------|--------------|
-| 1 | Driver has a **live `Location` doc** | `Location` has a 10-minute TTL index. If the driver never broadcasts (app closed, offline) their position expires and they vanish from the 10 km search. | Run `cd server && npm run seed` to seed positions near Howard County, **or** have the driver open `/driver` and slide the **On duty** switch on (the dashboard broadcasts `POST /api/drivers/location` every 2 s, which upserts a fresh doc). The dashboard now **syncs the switch from the server on load** (`GET /api/users/me`), so a reload shows the real `isAvailable` state, never a stale "off". Check: `mongosh mongodb://127.0.0.1:27017/ridetaxi --eval 'db.locations.countDocuments()'`. |
-| 2 | Driver is **available** | `driverDetails.isAvailable` is `false`. | Verify: `db.users.findOne({email:"alex@ridetaxi.com"}).driverDetails`. Toggle with the **On duty switch** on the dashboard. |
+| 1 | Driver has a **live `Location` doc** | `Location` has a 10-minute TTL index. If the driver never broadcasts (app closed, offline) their position expires and they vanish from the 10 km search. | Run `cd server && npm run seed` to seed positions near Howard County, **or** have the driver open `/driver` and slide the **On duty** switch on (the dashboard broadcasts `POST /api/drivers/location` every 2 s, which upserts a fresh doc). The dashboard now **syncs the switch from the server on load** (`GET /api/users/me`), so a reload shows the real `isAvailable` state, never a stale "off". Check: `mongosh mongodb://127.0.0.1:27017/rominalimousineservice --eval 'db.locations.countDocuments()'`. |
+| 2 | Driver is **available** | `driverDetails.isAvailable` is `false`. | Verify: `db.users.findOne({email:"alex@rominalimo.com"}).driverDetails`. Toggle with the **On duty switch** on the dashboard. |
 | 3 | Vehicle type **matches the ride** | Matching filters on `driver.driverDetails.vehicleType` vs `ride.vehicleType` (one of the 9 fleet ids in `client/src/data/vehicles.js`). A sedan request never reaches an SUV-only driver. | Booking form must select the same vehicle the driver has, or the driver's vehicle type must match what the passenger picks. |
 | 4 | Driver's socket is **in the `user:{id}` room** | The server joins rooms from `socket.handshake.auth` (`{ userId, role }`). If the socket connects without `auth` (or the old `authenticate` event is never emitted), the driver silently misses every `ride:new`. | This was a real pre-existing bug — rooms were never populated. The client now sends `socket.auth` on connect (`socketService.connectSocket`). |
 | 5 | Socket is **connected** | Wrong socket URL / backend down / dev proxy misconfigured → no events, no error shown. | In dev the client connects same-origin (`/socket.io`) through the Vite proxy → backend port **5001**. Check the socket state in DevTools or with `curl http://localhost:5001/socket.io/?EIO=4&transport=polling`. |
@@ -90,10 +90,10 @@ cd client && npm run dev
 > and `client/vite.config.js` proxies to it. If you change it, update both.
 
 ### Verify the happy path end-to-end (manual)
-1. **Driver** → open `http://localhost:5173/driver`, login `alex@ridetaxi.com` /
+1. **Driver** → open `http://localhost:5173/driver`, login `alex@rominalimo.com` /
    `driver123`, slide the **On duty** switch on (watch the status flip to *On duty*).
 2. **Passenger** (separate browser or incognito window — see Pitfall #1) → login
-   `passenger@ridetaxi.com` / `pass123`, open `/reservations`. Allow geolocation and check
+   `passenger@rominalimo.com` / `pass123`, open `/reservations`. Allow geolocation and check
    the map centers on you and pickup reads **Current location**.
 3. Pick the same vehicle Alex has (**Executive Sedan**), set a dropoff, submit. You land on
    `/rides/track/:id`.
@@ -153,7 +153,7 @@ are fresh (see Pitfall #3).
 - **Server side**: add a temporary `console.log` in `socket.js` `ride:new`/`driver:location`
   handlers, or check the nodemon terminal. `curl http://localhost:5001/api/health` returns
   `RateLimit-Remaining` headers — useful to confirm the limiter state.
-- **Data checks** (`mongosh mongodb://127.0.0.1:27017/ridetaxi`):
+- **Data checks** (`mongosh mongodb://127.0.0.1:27017/rominalimousineservice`):
   - `db.locations.find({}, {coordinates:1, updatedAt:1})` — driver positions fresh?
   - `db.rides.find({status:{$in:["pending","accepted","arriving","in_progress"]}},{status:1,driver:1})`
     — active rides and assigned drivers.

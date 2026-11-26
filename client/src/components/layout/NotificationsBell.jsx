@@ -77,7 +77,7 @@ export default function NotificationsBell() {
   };
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative shrink-0" ref={ref}>
       <button
         onClick={() => {
           setOpen((o) => !o);

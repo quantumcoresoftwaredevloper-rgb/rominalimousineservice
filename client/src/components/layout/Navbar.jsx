@@ -132,13 +132,13 @@ export default function Navbar() {
               alt="Romina Limousine Service logo"
               className="h-14 w-auto drop-shadow sm:h-16"
             />
-            <span className="font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
+            <span className="whitespace-nowrap font-display text-2xl font-black tracking-tight text-white sm:text-3xl">
               Romina <span className="text-gold-gradient">Limousine</span>
             </span>
           </Link>
 
           {/* Centered desktop nav */}
-          <div className="hidden flex-1 items-center justify-center gap-7 lg:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7">
             {HEAD_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} className={navItem}>
                 {l.label}
@@ -204,11 +204,11 @@ export default function Navbar() {
           </div>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2">
-            {/* Phone (large screens) */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Phone (large screens, signed-out only — signed-in space goes to account actions) */}
             <a
               href={PHONE_TEL}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-gold-300 transition-colors hover:bg-white/5 hover:text-gold-200 xl:flex"
+              className={`${user ? 'hidden' : 'hidden xl:flex'} items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-gold-300 transition-colors hover:bg-white/5 hover:text-gold-200`}
             >
               <span className="grid h-8 w-8 place-items-center rounded-full bg-white/5">
                 <Phone className="h-4 w-4" />
@@ -216,38 +216,38 @@ export default function Navbar() {
               {PHONE_DISPLAY}
             </a>
 
-            <div className="hidden items-center gap-2 lg:flex">
+            <div className="hidden items-center gap-2 xl:flex">
               {user ? (
                 <div className="flex items-center gap-2">
                   <NotificationsBell />
                   {user.role === 'driver' && (
-                    <NavLink to="/driver" className={navItem}>Driver</NavLink>
+                    <NavLink to="/driver" className={`${navItem} whitespace-nowrap`}>Driver</NavLink>
                   )}
                   {user.role === 'admin' && (
-                    <NavLink to="/admin" className={navItem}>Admin</NavLink>
+                    <NavLink to="/admin" className={`${navItem} whitespace-nowrap`}>Admin</NavLink>
                   )}
-                  <NavLink to="/profile" className={navItem}>Profile</NavLink>
+                  <NavLink to="/profile" className={`${navItem} whitespace-nowrap !text-white hover:!text-white`}>Profile</NavLink>
                   <Link
                     to="/reservations"
-                    className="rounded-full bg-gold-gradient px-4 py-2 text-sm font-semibold !text-navy-950 transition-transform hover:-translate-y-0.5"
+                    className="whitespace-nowrap rounded-full bg-gold-gradient px-4 py-2 text-sm font-semibold !text-navy-950 transition-transform hover:-translate-y-0.5"
                   >
                     Book Now
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="rounded-full border border-white/15 px-3.5 py-2 text-sm font-medium text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+                    className="whitespace-nowrap rounded-full border border-white/15 px-3.5 py-2 text-sm font-medium text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
                   >
                     Sign out
                   </button>
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <Link to="/login" className="rounded-full px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:text-gold-300">
+                  <Link to="/login" className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:text-gold-300">
                     Sign in
                   </Link>
                   <Link
                     to="/reservations"
-                    className="flex items-center gap-1.5 rounded-full bg-gold-gradient px-5 py-2 text-sm font-semibold !text-navy-950 shadow-lg shadow-gold-400/20 transition-transform hover:-translate-y-0.5"
+                    className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gold-gradient px-5 py-2 text-sm font-semibold !text-navy-950 shadow-lg shadow-gold-400/20 transition-transform hover:-translate-y-0.5"
                   >
                     Book Now
                     <ArrowRight className="h-4 w-4" aria-hidden />
@@ -258,7 +258,7 @@ export default function Navbar() {
 
             {/* Mobile: notifications + hamburger */}
             {user && (
-              <div className="lg:hidden">
+              <div className="xl:hidden">
                 <NotificationsBell />
               </div>
             )}
@@ -266,7 +266,7 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="grid h-10 w-10 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full text-white transition-colors hover:bg-white/10 xl:hidden"
             >
               <div className="space-y-1.5">
                 <span className={`block h-0.5 w-5 bg-white transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
@@ -280,7 +280,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {open && (
-        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gold-400/15 bg-navy-gradient lg:hidden">
+        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gold-400/15 bg-navy-gradient xl:hidden">
           <div className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
             <Link
               to="/reservations"

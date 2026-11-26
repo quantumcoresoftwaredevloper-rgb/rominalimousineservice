@@ -6,7 +6,7 @@
 
 ## 1. What It Is
 
-**Romina Limousine Service** is a complete, production-grade ride-booking platform that
+**Romina Limousine Service** is a complete, production-grade chauffeur booking platform that
 connects passengers, drivers, and a central dispatch (admin) team over the web. It powers a
 real airport-taxi business: passengers book door-to-door rides across Maryland, DC, and
 Virginia; drivers receive and accept nearby requests in real time; and the office dispatches

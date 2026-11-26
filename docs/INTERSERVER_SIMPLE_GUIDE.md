@@ -77,8 +77,8 @@ chown -R deploy:deploy /home/deploy/.ssh
 ```bash
 su - deploy
 cd ~
-git clone https://github.com/altafKhan-nep/Rominali-Mousine-Service.git ridetaxi
-cd ridetaxi
+git clone https://github.com/altafKhan-nep/Rominali-Mousine-Service.git rominalimousineservice
+cd rominalimousineservice
 ```
 
 ---
@@ -94,7 +94,7 @@ nano server/.env
 ```
 NODE_ENV=production
 PORT=5001
-MONGO_URI=mongodb://127.0.0.1:27017/ridetaxi
+MONGO_URI=mongodb://127.0.0.1:27017/rominalimousineservice
 JWT_ACCESS_SECRET=<first random hex>
 JWT_REFRESH_SECRET=<second random hex — must be different>
 CLIENT_ORIGIN=https://yourdomain.com
@@ -126,13 +126,13 @@ SMTP_FROM=<your gmail>
 ## Step 5 — Build, Seed, Start (5 min)
 
 ```bash
-cd ~/ridetaxi/client && npm install && npm run build
+cd ~/rominalimousineservice/client && npm install && npm run build
 cd ../server && npm install && npm run db:indexes && npm run db:audit-vehicles
 # Create the first admin (never run `npm run seed` against production data):
 ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a-long-unique-password' npm run admin:create
 
-mkdir -p ~/ridetaxi/server/logs
-cd ~/ridetaxi
+mkdir -p ~/rominalimousineservice/server/logs
+cd ~/rominalimousineservice
 pm2 start ecosystem.config.js --env production
 pm2 save
 pm2 startup systemd -u deploy --hp /home/deploy   # run the sudo line it prints
@@ -159,7 +159,7 @@ curl http://localhost:5001/api/health           # → {"status":"ok"}
 ## Step 6 — nginx (3 min)
 
 ```bash
-sudo nano /etc/nginx/sites-available/ridetaxi
+sudo nano /etc/nginx/sites-available/rominalimousineservice
 ```
 
 ```nginx
@@ -167,7 +167,7 @@ server {
     listen 80;
     server_name yourdomain.com www.yourdomain.com 66.45.240.12;
 
-    root /home/deploy/ridetaxi/client/dist;
+    root /home/deploy/rominalimousineservice/client/dist;
     index index.html;
 
     # Base64 avatars are ~683KB and nginx defaults to a 1MB cap
@@ -202,7 +202,7 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/ridetaxi /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/rominalimousineservice /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl restart nginx
 sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw --force enable
@@ -243,7 +243,7 @@ crontab -e
 ```
 
 ```
-17 3 * * * mongodump --db ridetaxi --archive=/home/deploy/backups/ridetaxi-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
+17 3 * * * mongodump --db rominalimousineservice --archive=/home/deploy/backups/rominalimousineservice-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
 ```
 
 ---
@@ -251,11 +251,11 @@ crontab -e
 ## Updating Later
 
 ```bash
-cd ~/ridetaxi
+cd ~/rominalimousineservice
 git pull origin main
 cd client && npm install && npm run build
 cd ../server && npm install
-cd ~/ridetaxi && pm2 reload ecosystem.config.js --env production
+cd ~/rominalimousineservice && pm2 reload ecosystem.config.js --env production
 ```
 
 Or just run `bash scripts/deploy-interserver.sh`.

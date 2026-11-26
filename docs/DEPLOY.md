@@ -21,12 +21,12 @@ the two apps cannot collide.
 | Port | 5001 | **5002** |
 | App dir | `/home/deploy/api/` | `/home/deploy/api-romina/` |
 | Web root | `/var/www/ellicottcityairporttaxi.com/` | `/var/www/rominalimousineservice.com/` |
-| Mongo DB | `ellicottaxi` | `ridetaxi` |
+| Mongo DB | `ellicottaxi` | `rominalimousineservice` |
 | Nginx | `ellicottcityairporttaxi.com` + `api.` subdomain | `rominalimousineservice.com` (single host) |
 
 ### Three things that are shared and worth knowing
 
-**MongoDB has no authentication.** `MONGO_URI=mongodb://localhost:27017/ridetaxi`
+**MongoDB has no authentication.** `MONGO_URI=mongodb://localhost:27017/rominalimousineservice`
 with no credentials, matching the existing app. Anything that can open a socket
 to 27017 can read both databases. Turning on auth would break the other site's
 connection string, so it is left alone deliberately — revisit it as a joint
@@ -66,7 +66,7 @@ publishable key is a rebuild and a redeploy, never a server restart.
 - `/home/deploy/api-romina/` with `.env` (mode 600) and `logs/`
 - `/var/www/rominalimousineservice.com/` serving the built SPA
 - `romina-api` running under the `deploy` user's PM2 daemon (`pm2-deploy.service`) on port 5002. The root PM2 daemon is separate — never start `romina-api` there or it will collide on port 5002.
-- `ridetaxi` MongoDB seeded
+- `rominalimousineservice` MongoDB seeded
 - swap raised to 3 GB (added `/swapfile2`; `/dev/sda3` is a 1 GB partition and resizing it means partition surgery)
 
 ### `/home/deploy/api-romina/.env`
@@ -76,7 +76,7 @@ Set via SSH — never committed. Required values:
 ```
 NODE_ENV=production
 PORT=5002
-MONGO_URI=mongodb://localhost:27017/ridetaxi
+MONGO_URI=mongodb://localhost:27017/rominalimousineservice
 JWT_ACCESS_SECRET=<48 random bytes hex>
 JWT_REFRESH_SECRET=<different 48 random bytes hex>
 CLIENT_ORIGIN=https://rominalimousineservice.com
@@ -303,7 +303,7 @@ Nightly at **04:23 UTC** via cronie (this box uses `crond`, not Debian's `cron` 
 `systemctl status cron` reports "not found" and is misleading here; use
 `systemctl status cronie`).
 
-Dumps `ridetaxi` and `ellicottaxi` to `/home/deploy/backups`, keeps 14 days, and
+Dumps `rominalimousineservice` and `ellicottaxi` to `/home/deploy/backups`, keeps 14 days, and
 pushes a copy to the InterServer shared host. Log: `/var/log/mongo-backup.log`.
 
 **The script restores every archive it writes, into a scratch database, and
@@ -315,7 +315,7 @@ restores nothing looks identical to a working backup until you need it.
 
 ```bash
 # manual restore
-mongorestore --db ridetaxi --archive=/home/deploy/backups/ridetaxi-<stamp>.archive.gz   --gzip --drop --nsFrom='ridetaxi.*' --nsTo='ridetaxi.*'
+mongorestore --db rominalimousineservice --archive=/home/deploy/backups/rominalimousineservice-<stamp>.archive.gz   --gzip --drop --nsFrom='rominalimousineservice.*' --nsTo='rominalimousineservice.*'
 ```
 
 **Offsite is not configured yet** — the script logs a warning nightly until a key
@@ -426,13 +426,13 @@ git revert <sha> && git push origin main
 cd /home/deploy/api-romina && pm2 restart romina-api
 
 # if the database is implicated
-mongodump --db ridetaxi --archive=/root/ridetaxi-$(date +\%F).gz --gzip
+mongodump --db rominalimousineservice --archive=/root/rominalimousineservice-$(date +\%F).gz --gzip
 ```
 
 Backups are not configured yet. Add a cron job before this carries real data:
 
 ```
-17 3 * * * mongodump --db ridetaxi --archive=/home/deploy/backups/ridetaxi-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
+17 3 * * * mongodump --db rominalimousineservice --archive=/home/deploy/backups/rominalimousineservice-$(date +\%F).gz --gzip && find /home/deploy/backups -name '*.gz' -mtime +7 -delete
 ```
 
 ---

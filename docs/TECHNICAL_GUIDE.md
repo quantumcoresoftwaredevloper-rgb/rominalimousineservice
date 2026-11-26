@@ -10,7 +10,7 @@ maintenance, and operations.*
 Monorepo with two independent packages plus a docs folder:
 
 ```
-ride-booking/
+rominalimousineservice/
 ├── client/                  # React 18 + Vite SPA
 ├── server/                  # Express.js + Socket.io API
 ├── docs/                    # This documentation set
@@ -49,7 +49,7 @@ Express API  ─────────────►  Socket.io server (user:
 ### Prerequisites
 - Node.js **22+** (pinned via `engines` in both `package.json`; production uses **Node 24 LTS**), npm
   - Node 18 reached EOL 2025-04-30 and Node 20 reached EOL 2026-04-30 — both are unsupported.
-- MongoDB running locally (`mongodb://127.0.0.1:27017/ridetaxi`) or a Mongo Atlas URI
+- MongoDB running locally (`mongodb://127.0.0.1:27017/rominalimousineservice`) or a Mongo Atlas URI
 - (Optional) Google/Facebook OAuth client IDs, Twilio, SMTP, VAPID keys — app runs without them
 
 ### Install & run

@@ -34,7 +34,7 @@ hardcoded.
    ```
    Add the database name before the query string so the app's collections live in one db:
    ```
-   mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/ridetaxi?retryWrites=true&w=majority
+   mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/rominalimousineservice?retryWrites=true&w=majority
    ```
    This value is **`MONGO_URI`**.
 
@@ -50,7 +50,7 @@ hardcoded.
 2. Service settings:
    | Field | Value |
    |-------|-------|
-   | Name | `ridetaxi-api` (anything) |
+   | Name | `rominalimousineservice-api` (anything) |
    | **Root Directory** | `server` |
    | Environment | Node |
    | Build Command | `npm install` |
@@ -89,10 +89,10 @@ hardcoded.
    ```
    Run twice and use two different values.
 
-4. Deploy → after it builds you get a URL like `https://ridetaxi-api.onrender.com`.
+4. Deploy → after it builds you get a URL like `https://rominalimousineservice-api.onrender.com`.
    Verify:
    ```bash
-   curl https://ridetaxi-api.onrender.com/api/health   # → {"status":"ok"}
+   curl https://rominalimousineservice-api.onrender.com/api/health   # → {"status":"ok"}
    ```
    (First request can take 30–60 s while the free instance wakes up.)
 
